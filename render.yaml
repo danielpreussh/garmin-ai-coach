@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: garmin-ai-coach
+    runtime: python
+    plan: free
+    buildCommand: pip install .
+    startCommand: python -m garmin_mcp.analysis_api
+    healthCheckPath: /health
+    envVars:
+      - key: GITHUB_REPOSITORY
+        value: DIT-GITHUB-NAVN/DIT-REPO
+      - key: GITHUB_DEFAULT_BRANCH
+        value: main
+      - key: GITHUB_DATA_BRANCH
+        value: render-data
+      - key: GOOGLE_CALENDAR_ID
+        value: primary
+      - key: APP_TIMEZONE
+        value: Europe/Copenhagen
+      - key: GITHUB_TOKEN
+        sync: false
+      - key: GARMIN_MCP_KEY
+        sync: false
+      - key: DASHBOARD_PASSWORD
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: GOOGLE_REFRESH_TOKEN
+        sync: false
